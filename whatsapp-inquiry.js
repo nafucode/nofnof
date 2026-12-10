@@ -7,6 +7,9 @@
     'Passenger lift',
     'Cargo / goods lift',
     'Flooring',
+    'Custom gifts',
+    'Custom T-shirts',
+    'Insulated tumblers',
     'Other / not sure'
   ];
   var modal;
@@ -18,6 +21,9 @@
     'Passenger lift': 'Passenger lift floors / stops:\nLoad capacity:\nSpeed:\nProject drawing available:\nDestination country:',
     'Cargo / goods lift': 'Cargo / goods lift capacity:\nFloors / stops:\nPlatform size:\nGoods type:\nDestination country:',
     'Flooring': 'Flooring material:\nProject area:\nThickness / color:\nIndoor or outdoor:\nDestination country:',
+    'Custom gifts': 'Product(s):\nQuantity per item:\nLogo / artwork and packaging:\nDelivery country / city:\nRequired delivery date:',
+    'Custom T-shirts': 'Use / team (hotel staff, company, event):\nQuantity / size breakdown:\nFabric / weight / color:\nLogo placement / print or embroidery:\nSwatch or decorated sample needed:\nDelivery country / city:\nRequired delivery date:',
+    'Insulated tumblers': 'Quantity:\nCapacity / lid / color:\nLogo engraving or printing / packaging:\nDelivery country / city:\nRequired delivery date:',
     'Other / not sure': 'Product name:\nQuantity:\nTarget specification:\nBudget:\nDestination country:'
   };
 
@@ -26,6 +32,9 @@
     var href = ((link && link.getAttribute('href')) || '').toLowerCase();
     var path = window.location.pathname.toLowerCase();
     var haystack = [text, href, path].join(' ');
+
+    if (link && options.indexOf(link.dataset.inquiryProduct) !== -1) return link.dataset.inquiryProduct;
+    if (path.indexOf('/product/custom-gifts') === 0) return 'Custom gifts';
 
     if (/(^|[^a-z0-9])(cars?|ev)([^a-z0-9]|$)/.test(haystack)) return 'Cars / EV';
     if (haystack.indexOf('mirror') !== -1) return 'Mirrors';

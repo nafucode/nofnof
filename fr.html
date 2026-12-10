@@ -66,6 +66,7 @@ h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--text);margin
 
 /* PRODUCTS */
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(min-width:1100px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pcard{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s}
 .pcard:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
 .pcard-img{height:200px;overflow:hidden;background:var(--bg2)}
@@ -232,7 +233,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
 <!-- PRODUCTS -->
 <section class="section section-alt" id="products">
   <div class="label reveal">Nos produits</div>
-  <h2 class="reveal">Trois catégories dans lesquelles nous sommes spécialisés</h2>
+  <h2 class="reveal">Nos catégories de produits</h2>
   <p class="section-sub reveal">Approvisionnement direct en usine auprès de fabricants chinois vérifiés. Chaque produit est accompagné d'une documentation technique complète et de certificats de conformité.</p>
   <div class="products-grid reveal">
     <div class="pcard">
@@ -286,6 +287,15 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
         </div>
       </div>
     </div>
+    <article class="pcard">
+      <div class="pcard-img"><img src="assets/product/custom-gifts.webp" alt="Visuel indicatif d'un t-shirt et d'un gobelet isotherme avec logo" loading="lazy"></div>
+      <div class="pcard-body">
+        <span class="pcard-icon">CADEAUX</span>
+        <h3>Cadeaux personnalisés</h3>
+        <p class="pcard-desc">T-shirts haut de gamme pour les équipes d’hôtels et d’entreprises, et gobelets isothermes personnalisés pour les coffrets cadeaux.</p>
+        <a href="product/custom-gifts/" hreflang="en">Voir les options (en anglais)</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -499,6 +509,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
               <label><input type="checkbox" name="product" value="Elevators"> 🛗 Ascenseurs</label>
               <label><input type="checkbox" name="product" value="Smart Mirrors"> 🪞 Miroirs connectés</label>
               <label><input type="checkbox" name="product" value="Flooring"> 🪵 Revêtements de sol</label>
+              <label><input type="checkbox" name="product" value="Cadeaux personnalisés"> Cadeaux personnalisés</label>
               <label><input type="checkbox" name="product" value="Multiple / Not sure"> Plusieurs / Pas encore décidé</label>
             </div>
           </div>

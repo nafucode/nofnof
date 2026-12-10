@@ -70,6 +70,7 @@ h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--text);margin
 
 /* PRODUCTS */
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+@media(min-width:1260px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .pcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s}
 .pcard:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
 .pcard-img{height:200px;overflow:hidden;background:var(--bg2)}
@@ -211,6 +212,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
     <li><a href="product/car/">Used Cars &amp; EV</a></li>
     <li><a href="product/mirror/">Mirror</a></li>
     <li><a href="product/floor/">Floor</a></li>
+    <li><a href="product/custom-gifts/">Custom Gifts</a></li>
     <li><a href="#inquiry">Inquiry</a></li>
     <li><a href="/fr.html" style="color:rgba(255,255,255,0.8)">FR</a></li>
     <li><a href="https://wa.me/8619537757775" target="_blank" class="btn-nav">WhatsApp Us</a></li>
@@ -232,7 +234,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
       <a href="#products" class="btn-outline">View Products ↓</a>
     </div>
     <div class="trust-row">
-      <div class="trust-item"><div class="trust-num">4</div><div class="trust-label">Core Categories</div></div>
+      <div class="trust-item"><div class="trust-num">5</div><div class="trust-label">Core Categories</div></div>
       <div class="trust-divider"></div>
       <div class="trust-item"><div class="trust-num">FOB</div><div class="trust-label">&amp; CIF Terms</div></div>
       <div class="trust-divider"></div>
@@ -256,7 +258,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
 <!-- PRODUCTS -->
 <section class="section section-alt" id="products">
   <div class="label reveal">Our Products</div>
-  <h2 class="reveal">Four Categories We Specialise In</h2>
+  <h2 class="reveal">Products We Source</h2>
   <p class="section-sub reveal">Factory-direct sourcing from vetted Chinese manufacturers. Every product comes with technical documentation, supplier checks, and export coordination.</p>
   <div class="products-grid reveal">
     <a class="pcard" href="product/elevator/">
@@ -325,6 +327,15 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
           <span class="tag">Porcelain Tile</span>
           <span class="tag">Waterproof</span>
         </div>
+      </div>
+    </a>
+    <a class="pcard" href="product/custom-gifts/">
+      <div class="pcard-img"><img src="assets/product/custom-gifts.webp" alt="Illustrative mockup of a logo T-shirt and insulated tumbler" loading="lazy"></div>
+      <div class="pcard-body">
+        <span class="pcard-icon">GIFT</span>
+        <h3>Custom Gifts</h3>
+        <p class="pcard-desc">Custom hotel uniforms, branded company T-shirts, and insulated tumblers. Compare premium fabrics and logo finishes for teamwear and gift kits.</p>
+        <div class="tags"><span class="tag tag-accent">Hotel &amp; Company T-Shirts</span><span class="tag">Tumblers</span></div>
       </div>
     </a>
   </div>
@@ -567,6 +578,7 @@ footer small{font-size:0.72rem;color:var(--muted2);letter-spacing:0.06em;text-al
               <label><input type="checkbox" name="product" value="LED Bathroom Mirrors"> 🪞 LED Bathroom Mirrors</label>
               <label><input type="checkbox" name="product" value="Decorative Mirrors"> 🖼 Decorative Mirrors</label>
               <label><input type="checkbox" name="product" value="Flooring"> 🪵 Flooring</label>
+              <label><input type="checkbox" name="product" value="Custom Gifts"> Custom Gifts</label>
               <label><input type="checkbox" name="product" value="Multiple / Not sure"> Multiple / Not sure</label>
             </div>
           </div>
@@ -637,7 +649,7 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(r => io.observe(r));
 </script>
-<script src="whatsapp-inquiry.js?v=20260605-2"></script>
+<script src="whatsapp-inquiry.js?v=20261210-gifts"></script>
 
 </body>
 </html>
