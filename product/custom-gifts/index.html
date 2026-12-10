@@ -7,6 +7,7 @@
 <meta name="description" content="Source custom hotel staff T-shirts, branded company apparel, and insulated tumblers from China. Compare premium cotton fabrics, logo finishes, and samples with NOFNOF.">
 <link rel="canonical" href="https://nofnof.com/product/custom-gifts/">
 <link rel="stylesheet" href="../../product-page.css?v=20260605-logo">
+<link rel="stylesheet" href="mockup.css">
 <style>
   .gifts-hero { position:relative; isolation:isolate; display:grid; align-items:end; min-height:520px; margin-top:68px; padding:4rem 5% 3rem; background:#e2e5ed; }
   .gifts-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; z-index:-2; }
@@ -54,7 +55,7 @@
       <p>Source branded apparel and gifts from China for hotels and companies. Match your logo with the right fabric, fit, and finish.</p>
       <div class="hero-actions">
         <a class="btn-wa" href="https://wa.me/8619537757775?text=Hi%20NOFNOF%2C%20I%20need%20a%20custom%20gift%20quote." target="_blank" rel="noopener">Request a Quote</a>
-        <a class="btn-light" href="#fabrics">Explore Fabrics</a>
+        <a class="btn-light" href="#mockup">Create a Mockup</a>
       </div>
       <small>Illustrative hotel uniform concept.</small>
     </div>
@@ -71,6 +72,7 @@
               <li>Match the fit and fabric to the shift, venue, or event.</li>
               <li>Consider a tonal chest embroidery for a subtle finish or a printed logo for larger artwork.</li>
             </ul>
+            <a class="btn-light" href="#mockup">Preview Your Logo</a>
             <a class="btn-light" data-inquiry-product="Custom T-shirts" href="https://wa.me/8619537757775?text=Hi%20NOFNOF%2C%20please%20quote%20custom%20T-shirts." target="_blank" rel="noopener">Get a T-shirt Quote</a>
           </div>
         </article>
@@ -88,7 +90,55 @@
       </div>
     </div>
   </section>
-  <section class="section" id="fabrics" style="scroll-margin-top:68px">
+  <section class="section" id="mockup" aria-labelledby="mockup-title">
+    <div class="inner">
+      <div class="section-head"><h2 id="mockup-title">Logo Mockup Studio</h2></div>
+      <div class="mockup-studio" hidden>
+        <figure class="mockup-preview">
+          <canvas width="1200" height="800" role="img" aria-label="Crew neck, left chest"></canvas>
+          <figcaption>Concept preview</figcaption>
+        </figure>
+        <div class="mockup-controls">
+          <label class="mockup-label" for="mockup-logo">Upload logo</label>
+          <input id="mockup-logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="mockup-status">
+          <p id="mockup-status" role="status">PNG, JPG or WebP, up to 10 MB. Your file stays on this device.</p>
+          <fieldset>
+            <legend>Style</legend>
+            <div class="mockup-segments">
+              <label><input type="radio" name="mockup-style" value="crew" checked><span>Crew neck</span></label>
+              <label><input type="radio" name="mockup-style" value="polo"><span>Polo</span></label>
+              <label><input type="radio" name="mockup-style" value="set"><span>Gift set photo</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="mockup-placement">
+            <legend>Logo placement</legend>
+            <div class="mockup-segments">
+              <label><input type="radio" name="mockup-side" value="front" checked><span>Left chest</span></label>
+              <label><input type="radio" name="mockup-side" value="back"><span>Upper back</span></label>
+              <label><input type="radio" name="mockup-side" value="sleeve"><span>Left sleeve</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="mockup-colors">
+            <legend>Garment color</legend>
+            <div class="mockup-swatches">
+              <label><input type="radio" name="mockup-color" value="#e4e6eb" aria-label="Light gray" checked><span style="--swatch:#e4e6eb"></span></label>
+              <label><input type="radio" name="mockup-color" value="#22364f" aria-label="Navy"><span style="--swatch:#22364f"></span></label>
+              <label><input type="radio" name="mockup-color" value="#28282a" aria-label="Black"><span style="--swatch:#28282a"></span></label>
+              <label><input type="radio" name="mockup-color" value="#faf9f4" aria-label="Off-white"><span style="--swatch:#faf9f4"></span></label>
+            </div>
+          </fieldset>
+          <label class="mockup-label" for="mockup-size">Logo size</label>
+          <input id="mockup-size" type="range" min="55" max="145" value="100" step="5">
+          <div class="mockup-actions">
+            <button class="btn-dark" type="button" id="mockup-download" disabled>Download PNG</button>
+            <button class="btn-light" type="button" id="mockup-remove" disabled>Remove logo</button>
+          </div>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to preview your logo.</p></noscript>
+    </div>
+  </section>
+  <section class="section section-alt" id="fabrics" style="scroll-margin-top:68px">
     <div class="inner">
       <div class="section-head"><h2>Premium fabrics for branded T-shirts</h2></div>
       <div class="fabric-options">
@@ -107,5 +157,6 @@
 </main>
 <footer><a class="footer-logo" href="../../">NOF<span>NOF</span>.COM</a><small>China Procurement · Custom Corporate Gifts</small><div class="footer-right">+86 195 3775 7775</div></footer>
 <script src="../../whatsapp-inquiry.js?v=20261210-gifts"></script>
+<script src="mockup.js" defer></script>
 </body>
 </html>

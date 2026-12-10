@@ -1,0 +1,46 @@
+#mockup { scroll-margin-top: 68px; }
+.mockup-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.75rem;
+}
+.mockup-studio [hidden], .mockup-studio[hidden] { display: none; }
+.mockup-preview {
+  overflow: hidden;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #f0f3f8;
+}
+.mockup-preview canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.mockup-preview figcaption { padding: .6rem .9rem; font-size: .8125rem; color: #464f60; background: #fff; }
+.mockup-controls { display: grid; gap: .7rem; min-width: 0; }
+.mockup-label, .mockup-controls legend { font-weight: 700; font-size: .9375rem; }
+.mockup-controls fieldset { min-width: 0; border: 0; }
+.mockup-controls legend { margin-bottom: .35rem; }
+.mockup-controls input[type=file] { font: inherit; width: 100%; color: #333d51; }
+.mockup-controls input::file-selector-button {
+  padding: .55rem .75rem; margin-right: .65rem; border: 1px solid #aeb8c7;
+  background: #fff; border-radius: 6px; font: inherit; cursor: pointer;
+}
+#mockup-status { color: #464f60; font-size: .8125rem; overflow-wrap: anywhere; }
+.mockup-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.mockup-segments label, .mockup-swatches label { position: relative; cursor: pointer; }
+.mockup-segments input, .mockup-swatches input { position: absolute; opacity: 0; }
+.mockup-segments span {
+  display: grid; place-items: center; min-height: 44px; height: 100%; text-align: center;
+  padding: .3rem; border: 1px solid #c5cedb; border-radius: 6px; font-size: .875rem;
+  line-height: 1.25; overflow-wrap: anywhere;
+}
+.mockup-segments input:checked + span { color: #123b78; border-color: #215aac; background: #eaf2ff; font-weight: 700; }
+.mockup-segments input:focus-visible + span, .mockup-swatches input:focus-visible + span { outline: 2px solid #1754aa; outline-offset: 2px; }
+.mockup-swatches { display: flex; gap: .4rem; }
+.mockup-swatches span { display: block; width: 44px; height: 44px; border: 1px solid #aeb8c7; border-radius: 50%; background: var(--swatch); }
+.mockup-swatches input:checked + span { border: 3px solid #215aac; box-shadow: inset 0 0 0 2px #fff; }
+#mockup-size { width: 100%; accent-color: #215aac; min-height: 30px; }
+.mockup-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mockup-actions button { cursor: pointer; font-family: inherit; }
+.mockup-actions button:disabled { opacity: .48; cursor: default; transform: none; }
+@media (max-width: 780px) {
+  .mockup-studio { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
