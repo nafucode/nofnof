@@ -36,10 +36,16 @@
 }
 .mockup-segments input:checked + span { color: #123b78; border-color: #215aac; background: #eaf2ff; font-weight: 700; }
 .mockup-segments input:focus-visible + span, .mockup-swatches input:focus-visible + span { outline: 2px solid #1754aa; outline-offset: 2px; }
-.mockup-swatches { display: flex; gap: .4rem; }
+.mockup-swatches { display: flex; flex-wrap: wrap; gap: .35rem; }
 .mockup-swatches span { display: block; width: 44px; height: 44px; border: 1px solid #aeb8c7; border-radius: 50%; background: var(--swatch); }
 .mockup-swatches input:checked + span { border: 3px solid #215aac; box-shadow: inset 0 0 0 2px #fff; }
-#mockup-size { width: 100%; accent-color: #215aac; min-height: 30px; }
+#mockup-size, #mockup-angle { width: 100%; accent-color: #215aac; min-height: 30px; }
+.mockup-custom-color { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .65rem; margin-top:.65rem; font-size:.875rem; }
+.mockup-custom-color input { min-height:44px; border:1px solid #aeb8c7; border-radius:6px; background:#fff; color:#1d1d1f; }
+#mockup-custom-color { width:46px; padding:.25rem; cursor:pointer; }
+#mockup-color-hex { width:7.5ch; box-sizing:content-box; padding:0 .55rem; font:inherit; font-variant-numeric:tabular-nums; }
+.mockup-angle-label { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.mockup-angle-label output { color:#464f60; font-size:.875rem; font-variant-numeric:tabular-nums; }
 .mockup-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .mockup-actions button { cursor: pointer; font-family: inherit; }
 .mockup-actions button:disabled { opacity: .48; cursor: default; transform: none; }

@@ -7,7 +7,7 @@
 <meta name="description" content="Source custom hotel staff T-shirts, branded company apparel, and insulated tumblers from China. Compare premium cotton fabrics, logo finishes, and samples with NOFNOF.">
 <link rel="canonical" href="https://nofnof.com/product/custom-gifts/">
 <link rel="stylesheet" href="../../product-page.css?v=20260605-logo">
-<link rel="stylesheet" href="mockup.css?v=2">
+<link rel="stylesheet" href="mockup.css?v=3">
 <style>
   .gifts-hero { position:relative; isolation:isolate; display:grid; align-items:end; min-height:520px; margin-top:68px; padding:4rem 5% 3rem; background:#e2e5ed; }
   .gifts-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; z-index:-2; }
@@ -126,10 +126,29 @@
               <label><input type="radio" name="mockup-color" value="#22364f" aria-label="Navy"><span style="--swatch:#22364f"></span></label>
               <label><input type="radio" name="mockup-color" value="#28282a" aria-label="Black"><span style="--swatch:#28282a"></span></label>
               <label><input type="radio" name="mockup-color" value="#faf9f4" aria-label="Off-white"><span style="--swatch:#faf9f4"></span></label>
+              <label title="Sand"><input type="radio" name="mockup-color" value="#c7ab87" aria-label="Sand"><span style="--swatch:#c7ab87"></span></label>
+              <label title="Sky blue"><input type="radio" name="mockup-color" value="#82b8e1" aria-label="Sky blue"><span style="--swatch:#82b8e1"></span></label>
+              <label title="Royal blue"><input type="radio" name="mockup-color" value="#2857bc" aria-label="Royal blue"><span style="--swatch:#2857bc"></span></label>
+              <label title="Forest green"><input type="radio" name="mockup-color" value="#245745" aria-label="Forest green"><span style="--swatch:#245745"></span></label>
+              <label title="Olive"><input type="radio" name="mockup-color" value="#737c47" aria-label="Olive"><span style="--swatch:#737c47"></span></label>
+              <label title="Burgundy"><input type="radio" name="mockup-color" value="#77283d" aria-label="Burgundy"><span style="--swatch:#77283d"></span></label>
+              <label title="Rose"><input type="radio" name="mockup-color" value="#da8fa3" aria-label="Rose"><span style="--swatch:#da8fa3"></span></label>
+              <label title="Red"><input type="radio" name="mockup-color" value="#b82936" aria-label="Red"><span style="--swatch:#b82936"></span></label>
+            </div>
+            <div class="mockup-custom-color">
+              <label for="mockup-custom-color">Custom color</label>
+              <input id="mockup-custom-color" type="color" value="#e4e6eb">
+              <label for="mockup-color-hex">HEX</label>
+              <input id="mockup-color-hex" type="text" value="#E4E6EB" maxlength="7" spellcheck="false" autocomplete="off">
             </div>
           </fieldset>
           <label class="mockup-label" for="mockup-size">Logo size</label>
           <input id="mockup-size" type="range" min="55" max="145" value="100" step="5">
+          <div class="mockup-angle-label">
+            <label class="mockup-label" for="mockup-angle">Shirt logo angle</label>
+            <output id="mockup-angle-value" for="mockup-angle">0&deg;</output>
+          </div>
+          <input id="mockup-angle" type="range" min="-30" max="30" value="0" step="1">
           <div class="mockup-actions">
             <button class="btn-dark" type="button" id="mockup-download" disabled>Download Mockup</button>
             <button class="btn-light" type="button" id="mockup-download-logo" disabled>Download Logo PNG</button>
@@ -160,6 +179,6 @@
 <footer><a class="footer-logo" href="../../">NOF<span>NOF</span>.COM</a><small>China Procurement · Custom Corporate Gifts</small><div class="footer-right">+86 195 3775 7775</div></footer>
 <script src="../../whatsapp-inquiry.js?v=20261210-gifts"></script>
 <script src="logo-background.js?v=2" defer></script>
-<script src="mockup.js?v=2" defer></script>
+<script src="mockup.js?v=3" defer></script>
 </body>
 </html>

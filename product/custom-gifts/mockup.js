@@ -7,8 +7,13 @@
   const fileInput = studio.querySelector('#mockup-logo');
   const status = studio.querySelector('#mockup-status');
   const placement = studio.querySelector('#mockup-placement');
-  const colors = studio.querySelector('#mockup-colors');
   const sizeInput = studio.querySelector('#mockup-size');
+  const colorPicker = studio.querySelector('#mockup-custom-color');
+  const colorHex = studio.querySelector('#mockup-color-hex');
+  const swatches = Array.from(studio.querySelectorAll('[name="mockup-color"]'));
+  const angleInput = studio.querySelector('#mockup-angle');
+  const angleValue = studio.querySelector('#mockup-angle-value');
+  const angles = new Map();
   const remove = studio.querySelector('#mockup-remove');
   const download = studio.querySelector('#mockup-download');
   const downloadLogo = studio.querySelector('#mockup-download-logo');
@@ -20,7 +25,8 @@
     crew: { front: [0, 0, 512, 494, 356, 121, 49, 33], back: [523, 0, 512, 494, 301, 119, 134, 72], sleeve: [1019, 0, 512, 494, 302, 130, 51, 37] },
     polo: { front: [0, 494, 512, 530, 356, 125, 49, 33], back: [523, 494, 512, 530, 301, 119, 134, 72], sleeve: [1019, 494, 512, 530, 310, 139, 51, 37] }
   };
-  const tones = { '#e4e6eb': [1.1, 1.11, 1.14], '#22364f': [.28, .39, .52], '#28282a': [.26, .26, .28], '#faf9f4': [1.42, 1.4, 1.35] };
+  const neutralColor = colorPicker.value;
+  let shirtColor = neutralColor;
   const apparel = new Image();
   let apparelState = 'loading';
   const garment = document.createElement('canvas');
@@ -30,11 +36,56 @@
   let garmentKey = '';
   const photo = new Image();
   let photoState = 'loading';
+  const giftPreview = document.createElement('canvas');
+  giftPreview.width = canvas.width;
+  giftPreview.height = canvas.height;
+  const giftCtx = giftPreview.getContext('2d', { willReadFrequently: true });
+  let giftMask;
+  let giftColor = '';
   let logo = null;
   let cleanedLogo = null;
   let uploadVersion = 0;
   let loadingLogo = false;
   let exporting = false;
+
+  function tint(data, hex, midtone, mask) {
+    const channels = hex.slice(1).match(/../g).map((value) => parseInt(value, 16));
+    const slopes = channels.map((value) => .5 + value / 510);
+    for (let i = 0; i < data.length; i += 4) {
+      const opacity = (mask ? mask[i + 3] : data[i + 3]) / 255;
+      if (opacity === 0) continue;
+      const light = data[i] * .2126 + data[i + 1] * .7152 + data[i + 2] * .0722 - midtone;
+      for (let c = 0; c < 3; c++) {
+        const channel = channels[c] + light * slopes[c];
+        data[i + c] += (channel - data[i + c]) * (mask ? opacity : 1);
+      }
+    }
+  }
+
+  function drawGiftSet() {
+    if (shirtColor === neutralColor) {
+      ctx.drawImage(photo, 0, 0, 600, 400);
+      return;
+    }
+    if (!giftMask) {
+      const mask = document.createElement('canvas');
+      mask.width = giftPreview.width;
+      mask.height = giftPreview.height;
+      const maskCtx = mask.getContext('2d');
+      // Outline of the folded shirt in the original 1536 x 1024 gift-set photo.
+      maskCtx.scale(mask.width / 1536, mask.height / 1024);
+      maskCtx.fill(new Path2D('M119 765 Q121 738 157 660 Q141 646 150 615 Q183 522 225 421 L296 265 Q313 223 328 193 Q338 174 369 166 Q436 151 514 143 Q538 131 553 147 Q649 211 753 202 Q789 202 819 189 Q835 189 864 204 L960 245 Q1000 263 997 288 Q995 301 991 310 Q1002 321 998 337 Q995 357 984 381 Q944 517 908 638 Q872 761 836 895 Q832 916 816 910 Q804 914 792 912 Q522 855 255 800 L136 780 Q118 777 119 765 Z'));
+      giftMask = maskCtx.getImageData(0, 0, mask.width, mask.height).data;
+    }
+    if (giftColor !== shirtColor) {
+      giftCtx.drawImage(photo, 0, 0, giftPreview.width, giftPreview.height);
+      const pixels = giftCtx.getImageData(0, 0, giftPreview.width, giftPreview.height);
+      tint(pixels.data, shirtColor, 175, giftMask);
+      giftCtx.putImageData(pixels, 0, 0);
+      giftColor = shirtColor;
+    }
+    ctx.drawImage(giftPreview, 0, 0, 600, 400);
+  }
 
   function drawShirt(style, side, color) {
     const key = [style, side, color].join('/');
@@ -46,12 +97,7 @@
       const h = height * ratio;
       garmentCtx.drawImage(apparel, x, y, width, height, (garment.width - w) / 2, (garment.height - h) / 2, w, h);
       const pixels = garmentCtx.getImageData(0, 0, garment.width, garment.height);
-      const [red, green, blue] = tones[color];
-      for (let i = 0; i < pixels.data.length; i += 4) {
-        pixels.data[i] *= red;
-        pixels.data[i + 1] *= green;
-        pixels.data[i + 2] *= blue;
-      }
+      tint(pixels.data, color, 155);
       garmentCtx.putImageData(pixels, 0, 0);
       garmentKey = key;
     }
@@ -63,7 +109,11 @@
     ctx.restore();
   }
 
-  function drawLogo([x, y, width, height]) {
+  function drawLogo([x, y, width, height], angle = 0, shear = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle * Math.PI / 180);
+    ctx.transform(1, 0, shear, 1, 0, 0);
     const artwork = removeBackground.checked ? cleanedLogo : logo;
     if (artwork) {
       const sourceWidth = artwork.naturalWidth || artwork.width;
@@ -71,29 +121,36 @@
       const scale = Math.min(width / sourceWidth, height / sourceHeight) * Number(sizeInput.value) / 100;
       const w = sourceWidth * scale;
       const h = sourceHeight * scale;
-      ctx.drawImage(artwork, x - w / 2, y - h / 2, w, h);
+      ctx.drawImage(artwork, -w / 2, -h / 2, w, h);
+      ctx.restore();
       return;
     }
-    ctx.save();
     ctx.fillStyle = 'rgba(246,249,255,.86)';
     ctx.strokeStyle = '#526687';
     ctx.setLineDash([3, 3]);
-    ctx.fillRect(x - width / 2, y - height / 2, width, height);
-    ctx.strokeRect(x - width / 2, y - height / 2, width, height);
+    ctx.fillRect(-width / 2, -height / 2, width, height);
+    ctx.strokeRect(-width / 2, -height / 2, width, height);
     ctx.fillStyle = '#243a58';
     ctx.font = '600 10px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('LOGO', x, y);
+    ctx.fillText('LOGO', 0, 0);
     ctx.restore();
+  }
+
+  function angleKey(style, side) {
+    return style === 'set' ? style : `${style}/${side}`;
   }
 
   function render() {
     const style = selected('style');
     const side = selected('side');
     const isSet = style === 'set';
+    const angle = angles.get(angleKey(style, side)) ?? (isSet ? 11 : 0);
     placement.hidden = isSet;
-    colors.hidden = isSet;
+    angleInput.value = angle;
+    angleValue.value = `${angle}°`;
+    angleInput.setAttribute('aria-valuetext', `${angle} degrees`);
     remove.disabled = !logo && !loadingLogo;
     download.disabled = !logo || loadingLogo || exporting || (isSet ? photoState !== 'ready' : apparelState !== 'ready');
     downloadLogo.disabled = !logo || loadingLogo;
@@ -104,8 +161,8 @@
     ctx.fillRect(0, 0, 600, 400);
     if (isSet) {
       if (photoState === 'ready') {
-        ctx.drawImage(photo, 0, 0, 600, 400);
-        drawLogo([305, 204, 53, 36]);
+        drawGiftSet();
+        drawLogo([305, 204, 53, 36], angle, -.12);
         drawLogo([460, 182, 42, 34]);
       } else {
         ctx.font = '600 16px system-ui, sans-serif';
@@ -114,8 +171,8 @@
         ctx.fillText(photoState === 'error' ? 'Gift set photo unavailable' : 'Loading gift set photo', 300, 200);
       }
     } else if (apparelState === 'ready') {
-      drawShirt(style, side, selected('color'));
-      drawLogo(views[style][side].slice(4));
+      drawShirt(style, side, shirtColor);
+      drawLogo(views[style][side].slice(4), angle);
     } else {
       ctx.font = '600 16px system-ui, sans-serif';
       ctx.textAlign = 'center';
@@ -179,7 +236,25 @@
   });
 
   studio.addEventListener('change', (event) => {
-    if (event.target.type === 'radio') render();
+    if (event.target.name === 'mockup-color') setColor(event.target.value);
+    else if (event.target.type === 'radio') render();
+  });
+  function setColor(value, updateHex = true) {
+    shirtColor = value.toLowerCase();
+    colorPicker.value = shirtColor;
+    if (updateHex) colorHex.value = shirtColor.toUpperCase();
+    swatches.forEach((swatch) => { swatch.checked = swatch.value === shirtColor; });
+    render();
+  }
+  colorPicker.addEventListener('input', () => setColor(colorPicker.value));
+  colorHex.addEventListener('input', () => {
+    const value = colorHex.value.trim();
+    if (/^#?[\da-f]{6}$/i.test(value)) setColor(`#${value.replace(/^#/, '')}`, false);
+  });
+  colorHex.addEventListener('blur', () => { colorHex.value = shirtColor.toUpperCase(); });
+  angleInput.addEventListener('input', () => {
+    angles.set(angleKey(selected('style'), selected('side')), Number(angleInput.value));
+    render();
   });
   sizeInput.addEventListener('input', render);
   removeBackground.addEventListener('change', render);
