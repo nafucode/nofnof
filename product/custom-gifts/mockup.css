@@ -24,6 +24,8 @@
   background: #fff; border-radius: 6px; font: inherit; cursor: pointer;
 }
 #mockup-status { color: #464f60; font-size: .8125rem; overflow-wrap: anywhere; }
+.mockup-background { display: flex; align-items: center; gap: .5rem; min-height: 35px; font-size: .875rem; }
+.mockup-background input { width: 1rem; height: 1rem; accent-color: #215aac; }
 .mockup-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
 .mockup-segments label, .mockup-swatches label { position: relative; cursor: pointer; }
 .mockup-segments input, .mockup-swatches input { position: absolute; opacity: 0; }

@@ -11,76 +11,67 @@
   const sizeInput = studio.querySelector('#mockup-size');
   const remove = studio.querySelector('#mockup-remove');
   const download = studio.querySelector('#mockup-download');
+  const downloadLogo = studio.querySelector('#mockup-download-logo');
+  const removeBackground = studio.querySelector('#mockup-background');
   const defaultStatus = status.textContent;
   const selected = (group) => studio.querySelector(`[name="mockup-${group}"]:checked`).value;
   const sideLabels = { front: 'Left chest', back: 'Upper back', sleeve: 'Left sleeve' };
-  const logoZones = { front: [365, 179, 52, 37], back: [300, 158, 144, 76], sleeve: [306, 156, 58, 44] };
-  const shirt = new Path2D('M245 65 Q300 84 355 65 L416 85 Q435 91 450 110 L501 179 L430 219 L410 190 L411 345 Q300 358 189 345 L190 190 L170 219 L99 179 L150 110 Q165 91 184 85 Z');
-  const sideShirt = new Path2D('M280 65 Q306 80 325 67 L350 86 Q370 108 373 145 L383 343 Q312 359 224 345 L229 164 Q229 116 249 91 Z');
-  const sleeve = new Path2D('M252 105 Q278 78 314 91 Q351 98 359 135 L366 190 Q303 219 245 194 Z');
+  const views = {
+    crew: { front: [0, 0, 512, 494, 356, 121, 49, 33], back: [523, 0, 512, 494, 301, 119, 134, 72], sleeve: [1019, 0, 512, 494, 302, 130, 51, 37] },
+    polo: { front: [0, 494, 512, 530, 356, 125, 49, 33], back: [523, 494, 512, 530, 301, 119, 134, 72], sleeve: [1019, 494, 512, 530, 310, 139, 51, 37] }
+  };
+  const tones = { '#e4e6eb': [1.1, 1.11, 1.14], '#22364f': [.28, .39, .52], '#28282a': [.26, .26, .28], '#faf9f4': [1.42, 1.4, 1.35] };
+  const apparel = new Image();
+  let apparelState = 'loading';
+  const garment = document.createElement('canvas');
+  garment.width = 760;
+  garment.height = 730;
+  const garmentCtx = garment.getContext('2d', { willReadFrequently: true });
+  let garmentKey = '';
   const photo = new Image();
   let photoState = 'loading';
   let logo = null;
+  let cleanedLogo = null;
   let uploadVersion = 0;
   let loadingLogo = false;
   let exporting = false;
 
-  function paint(path, fill, stroke = 'rgba(55,68,84,.40)', width = 1.2) {
-    const shape = typeof path === 'string' ? new Path2D(path) : path;
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill(shape);
-    }
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.stroke(shape);
-  }
-
   function drawShirt(style, side, color) {
-    const isSide = side === 'sleeve';
-    const fabric = ctx.createLinearGradient(135, 70, 458, 335);
-    fabric.addColorStop(0, color);
-    fabric.addColorStop(.62, color);
-    fabric.addColorStop(1, `color-mix(in srgb, ${color}, #101827 18%)`);
-    ctx.save();
-    ctx.shadowColor = 'rgba(31,47,66,.24)';
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 10;
-    paint(isSide ? sideShirt : shirt, fabric);
-    ctx.restore();
-    const seam = 'rgba(95,109,128,.54)';
-    if (isSide) {
-      paint(sleeve, fabric);
-      paint('M247 184 Q305 207 364 179 M228 335 Q309 349 381 332', null, seam);
-    } else {
-      paint('M106 173 L172 210 M494 173 L428 210 M192 334 Q300 347 408 334 M185 88 Q207 124 190 190 M415 88 Q393 124 410 190', null, seam);
-    }
-    if (style === 'polo') {
-      if (isSide) {
-        paint('M280 65 L325 67 L340 86 L317 100 L295 82 L277 89 Z', color);
-      } else if (side === 'back') {
-        paint('M244 67 Q300 84 356 67 L360 86 Q300 109 240 86 Z', color);
-      } else {
-        paint('M244 66 Q300 84 356 66 L367 89 L333 129 L300 101 L267 129 L233 89 Z', color);
-        paint('M292 107 L309 107 L309 152 L292 152 Z', color);
-        paint('M300 117 a2 2 0 1 0 .1 0 M300 134 a2 2 0 1 0 .1 0', '#aab5c5', seam);
+    const key = [style, side, color].join('/');
+    if (key !== garmentKey) {
+      const [x, y, width, height] = views[style][side];
+      garmentCtx.clearRect(0, 0, garment.width, garment.height);
+      const ratio = Math.min(garment.width / width, garment.height / height);
+      const w = width * ratio;
+      const h = height * ratio;
+      garmentCtx.drawImage(apparel, x, y, width, height, (garment.width - w) / 2, (garment.height - h) / 2, w, h);
+      const pixels = garmentCtx.getImageData(0, 0, garment.width, garment.height);
+      const [red, green, blue] = tones[color];
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        pixels.data[i] *= red;
+        pixels.data[i + 1] *= green;
+        pixels.data[i + 2] *= blue;
       }
-    } else if (isSide) {
-      paint('M280 67 Q303 82 324 68 M273 75 Q303 90 331 75', null, seam);
-    } else if (side === 'back') {
-      paint('M244 69 Q300 103 356 69 M239 76 Q300 118 361 76', null, seam);
-    } else {
-      paint('M245 65 Q300 84 355 65 Q350 115 300 122 Q250 115 245 65 Z', '#c2cad6');
-      paint('M245 71 Q259 121 300 124 Q341 121 355 71', null, seam, 2);
+      garmentCtx.putImageData(pixels, 0, 0);
+      garmentKey = key;
     }
+    ctx.save();
+    ctx.shadowColor = 'rgba(29,43,60,.19)';
+    ctx.shadowBlur = 25;
+    ctx.shadowOffsetY = 12;
+    ctx.drawImage(garment, 110, 14, 380, 365);
+    ctx.restore();
   }
 
   function drawLogo([x, y, width, height]) {
-    if (logo) {
-      const scale = Math.min(width / logo.naturalWidth, height / logo.naturalHeight) * Number(sizeInput.value) / 100;
-      const w = logo.naturalWidth * scale;
-      const h = logo.naturalHeight * scale;
-      ctx.drawImage(logo, x - w / 2, y - h / 2, w, h);
+    const artwork = removeBackground.checked ? cleanedLogo : logo;
+    if (artwork) {
+      const sourceWidth = artwork.naturalWidth || artwork.width;
+      const sourceHeight = artwork.naturalHeight || artwork.height;
+      const scale = Math.min(width / sourceWidth, height / sourceHeight) * Number(sizeInput.value) / 100;
+      const w = sourceWidth * scale;
+      const h = sourceHeight * scale;
+      ctx.drawImage(artwork, x - w / 2, y - h / 2, w, h);
       return;
     }
     ctx.save();
@@ -104,7 +95,8 @@
     placement.hidden = isSet;
     colors.hidden = isSet;
     remove.disabled = !logo && !loadingLogo;
-    download.disabled = !logo || loadingLogo || exporting || (isSet && photoState !== 'ready');
+    download.disabled = !logo || loadingLogo || exporting || (isSet ? photoState !== 'ready' : apparelState !== 'ready');
+    downloadLogo.disabled = !logo || loadingLogo;
     canvas.setAttribute('aria-label', isSet ? 'Gift set photo, shirt and tumbler' : `${style === 'polo' ? 'Polo' : 'Crew neck'}, ${sideLabels[side]}`);
 
     ctx.setTransform(2, 0, 0, 2, 0, 0);
@@ -121,15 +113,23 @@
         ctx.fillStyle = '#243a58';
         ctx.fillText(photoState === 'error' ? 'Gift set photo unavailable' : 'Loading gift set photo', 300, 200);
       }
-    } else {
+    } else if (apparelState === 'ready') {
       drawShirt(style, side, selected('color'));
-      drawLogo(logoZones[side]);
+      drawLogo(views[style][side].slice(4));
+    } else {
+      ctx.font = '600 16px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#243a58';
+      ctx.fillText(apparelState === 'error' ? 'Garment photo unavailable' : 'Loading garment photo', 300, 200);
     }
   }
 
   photo.addEventListener('load', () => { photoState = 'ready'; render(); });
   photo.addEventListener('error', () => { photoState = 'error'; render(); });
   photo.src = 'gift-set-blank.webp';
+  apparel.addEventListener('load', () => { apparelState = 'ready'; render(); });
+  apparel.addEventListener('error', () => { apparelState = 'error'; render(); });
+  apparel.src = 'apparel-photo-views.webp';
 
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files[0];
@@ -151,6 +151,7 @@
       candidate.src = url;
       await candidate.decode();
       if (version !== uploadVersion) return;
+      cleanedLogo = window.cleanMockupLogo(candidate);
       logo = candidate;
       status.textContent = `Logo ready: ${file.name}`;
     } catch {
@@ -169,6 +170,7 @@
   remove.addEventListener('click', () => {
     uploadVersion++;
     logo = null;
+    cleanedLogo = null;
     loadingLogo = false;
     fileInput.value = '';
     status.textContent = defaultStatus;
@@ -180,6 +182,15 @@
     if (event.target.type === 'radio') render();
   });
   sizeInput.addEventListener('input', render);
+  removeBackground.addEventListener('change', render);
+  downloadLogo.addEventListener('click', () => {
+    const artwork = removeBackground.checked ? cleanedLogo : logo;
+    const output = document.createElement('canvas');
+    output.width = artwork.naturalWidth || artwork.width;
+    output.height = artwork.naturalHeight || artwork.height;
+    output.getContext('2d').drawImage(artwork, 0, 0);
+    output.toBlob((blob) => savePng(blob, 'nofnof-logo.png'), 'image/png');
+  });
   download.addEventListener('click', () => {
     const style = selected('style');
     const name = style === 'set' ? 'gift-set' : `${style}-${selected('side')}`;
@@ -188,18 +199,22 @@
     canvas.toBlob((blob) => {
       exporting = false;
       render();
-      if (!blob) {
-        status.textContent = 'The mockup could not be saved. Please try again.';
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `nofnof-${name}.png`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      savePng(blob, `nofnof-${name}.png`);
     }, 'image/png');
   });
+
+  function savePng(blob, name) {
+    if (!blob) {
+      status.textContent = 'The image could not be saved. Please try again.';
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
 
   studio.hidden = false;
   render();
